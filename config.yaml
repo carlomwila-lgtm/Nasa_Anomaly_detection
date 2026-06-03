@@ -1,0 +1,35 @@
+# ─────────────────────────────────────────────────────────────
+# NASA SMAP / MSL Anomaly Detection — Configuration
+# Based on the Telemanom model (Hundman et al., KDD 2018)
+# ─────────────────────────────────────────────────────────────
+
+model:
+  layers: [80, 80]          # Number of LSTM units per layer
+  dropout: 0.3              # Dropout rate for regularization
+  epochs: 35                # Maximum training epochs
+  batch_size: 70            # Mini-batch size for training
+  lstm_batch_size: 64       # Batch size for LSTM inference
+  loss_metric: mse          # Loss function (mean squared error)
+  optimizer: adam           # Optimizer
+  validation_split: 0.2     # Fraction of training data for validation
+  min_delta: 0.0003         # Early stopping — minimum improvement
+  patience: 10              # Early stopping — epochs to wait
+
+data:
+  l_s: 250                  # Lookback window length (timesteps)
+  n_predictions: 10         # Number of steps to predict ahead
+  train_path: data/train/
+  test_path: data/test/
+  labels_path: data/labeled_anomalies.csv
+  models_path: models/2018-05-19_15.00.10/models/
+
+thresholding:
+  p: 0.13                   # Percentile used for dynamic threshold epsilon
+  error_buffer: 100         # Timesteps to buffer around detected anomaly
+  smoothing_perc: 0.05      # EWMA smoothing factor for prediction errors
+  window_size: 30           # Rolling window for error statistics
+
+run:
+  train: false              # Set true to retrain from scratch
+  predict: false            # Set true to regenerate predictions
+  use_cache: true           # Use cached predictions if available

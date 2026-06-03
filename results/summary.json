@@ -1,0 +1,40 @@
+{
+  "run_timestamp": "2018-05-19T15:00:10",
+  "model": "Stacked LSTM (Telemanom)",
+  "dataset": "NASA SMAP + MSL",
+  "total_channels": 82,
+  "smap_channels": 55,
+  "msl_channels": 27,
+  "hyperparameters": {
+    "layers": [80, 80],
+    "dropout": 0.3,
+    "epochs": 35,
+    "batch_size": 70,
+    "lstm_batch_size": 64,
+    "l_s": 250,
+    "n_predictions": 10,
+    "loss_metric": "mse",
+    "optimizer": "adam",
+    "validation_split": 0.2,
+    "min_delta": 0.0003,
+    "patience": 10,
+    "p": 0.13,
+    "smoothing_perc": 0.05,
+    "error_buffer": 100,
+    "window_size": 30
+  },
+  "evaluation": {
+    "true_positives": 84,
+    "false_positives": 11,
+    "false_negatives": 21,
+    "precision": 0.8842105263157894,
+    "recall": 0.8,
+    "f1_score": 0.8400000000000001
+  },
+  "reference": {
+    "paper": "Detecting Spacecraft Anomalies Using LSTMs and Nonparametric Dynamic Thresholding",
+    "authors": "Kyle Hundman, Valentino Constantinou, Christopher Laird, Ian Colwell, Tom Soderstrom",
+    "venue": "KDD 2018",
+    "arxiv": "https://arxiv.org/abs/1802.04431"
+  }
+}
