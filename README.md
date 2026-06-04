@@ -214,4 +214,3 @@ This project uses the NASA SMAP/MSL dataset which is publicly available for rese
 
 Built as part of a machine learning portfolio demonstrating applied deep learning for real-world anomaly detection in safety-critical systems.
 
-If you find this useful, please ⭐ star the repository!
